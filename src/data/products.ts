@@ -12,6 +12,7 @@ export const PRODUCTS: Product[] = [
     description: "Lightweight daily trainer with a responsive foam midsole.",
     modelUrl: "/models/ridgeline-runner.glb",
     fallbackImageUrl: "/models/fallback/ridgeline-runner.svg",
+    hasRealModel: true,
     variants: [
       { variantId: "p-001-9-black", size: 9, color: "Black", stock: 12 },
       { variantId: "p-001-10-black", size: 10, color: "Black", stock: 4 },
@@ -26,6 +27,7 @@ export const PRODUCTS: Product[] = [
     description: "Low-top court sneaker, leather upper, gum sole.",
     modelUrl: "/models/court-classic.glb",
     fallbackImageUrl: "/models/fallback/court-classic.svg",
+    hasRealModel: true,
     variants: [
       { variantId: "p-002-8-white", size: 8, color: "White", stock: 20 },
       { variantId: "p-002-9-white", size: 9, color: "White", stock: 15 }
@@ -39,6 +41,7 @@ export const PRODUCTS: Product[] = [
     description: "Rugged trail shoe, waterproof membrane, aggressive lugs.",
     modelUrl: "/models/trail-ascent.glb",
     fallbackImageUrl: "/models/fallback/trail-ascent.svg",
+    hasRealModel: true,
     variants: [
       { variantId: "p-003-10-green", size: 10, color: "Moss Green", stock: 7 },
       { variantId: "p-003-11-green", size: 11, color: "Moss Green", stock: 3 }

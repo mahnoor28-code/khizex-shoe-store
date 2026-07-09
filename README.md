@@ -261,3 +261,9 @@ src/
   a procedural placeholder mesh by default. The real Draco/`useGLTF`
   loading path is implemented and used the moment `usePlaceholder={false}`
   is set with a real model file in `public/models/`.
+
+## 3D Model Credits
+
+- Ridgeline Runner: "MaterialsVariantsShoe" by Khronos Group (CC BY 4.0)
+- Court Classic: "Sneakers" by Poly by Google (CC BY 3.0), via poly.pizza
+- Trail Ascent: "Boots" by Isa Lousberg (CC0), via poly.pizza

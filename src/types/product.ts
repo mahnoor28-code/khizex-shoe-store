@@ -21,6 +21,8 @@ export interface Product {
   modelUrl: string;
   /** Static fallback for no-WebGL / low-end devices */
   fallbackImageUrl: string;
+  /** True once a real .glb file exists at modelUrl (see public/models/) */
+  hasRealModel?: boolean;
   variants: ProductVariant[];
 }
 

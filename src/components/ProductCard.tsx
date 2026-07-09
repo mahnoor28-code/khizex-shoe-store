@@ -23,6 +23,7 @@ export default function ProductCard({ product }: { product: Product }): React.Re
         modelUrl={product.modelUrl}
         fallbackImageUrl={product.fallbackImageUrl}
         productName={product.name}
+        usePlaceholder={!product.hasRealModel}
       />
       <div className="product-card__body">
         <p className="product-card__brand">{product.brand}</p>

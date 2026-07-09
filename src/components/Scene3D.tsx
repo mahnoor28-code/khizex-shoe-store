@@ -1,7 +1,8 @@
-import React, { Suspense, useRef } from "react";
+import React, { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, useGLTF, Environment } from "@react-three/drei";
-import type { Mesh } from "three";
+import * as THREE from "three";
+import type { Group, Mesh } from "three";
 
 /**
  * This file is deliberately NOT imported eagerly by ShoeViewer3D — it's
@@ -19,7 +20,29 @@ function GltfShoe({ modelUrl }: GltfShoeProps): React.ReactElement {
   // useGLTF.setDecoderPath points at a draco decoder — configured once in
   // main.tsx. Real product .glb assets go in /public/models/*.glb.
   const { scene } = useGLTF(modelUrl);
-  return <primitive object={scene} scale={1} />;
+
+  // Real-world .glb assets rarely arrive pre-centered at the origin or
+  // sized to fit a 2-unit viewport the way our placeholder mesh does.
+  // Auto-center + auto-scale on load so any downloaded model frames
+  // consistently, regardless of its original modeling scale/pivot.
+  const normalized = useMemo(() => {
+    const clone = scene.clone(true);
+    const box = new THREE.Box3().setFromObject(clone);
+    const size = new THREE.Vector3();
+    const center = new THREE.Vector3();
+    box.getSize(size);
+    box.getCenter(center);
+
+    const maxDimension = Math.max(size.x, size.y, size.z, 0.0001);
+    const targetSize = 1.6; // fits comfortably inside the camera framing below
+    const scale = targetSize / maxDimension;
+
+    clone.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
+    clone.scale.setScalar(scale);
+    return clone;
+  }, [scene]);
+
+  return <primitive object={normalized} />;
 }
 
 /**
@@ -49,6 +72,14 @@ export interface Scene3DProps {
   active: boolean;
 }
 
+function AutoRotate({ children }: { children: React.ReactNode }): React.ReactElement {
+  const groupRef = useRef<Group>(null);
+  useFrame((_, delta) => {
+    if (groupRef.current) groupRef.current.rotation.y += delta * 0.25;
+  });
+  return <group ref={groupRef}>{children}</group>;
+}
+
 export default function Scene3D({ modelUrl, usePlaceholder, active }: Scene3DProps): React.ReactElement {
   return (
     <Canvas
@@ -61,7 +92,13 @@ export default function Scene3D({ modelUrl, usePlaceholder, active }: Scene3DPro
       <ambientLight intensity={0.6} />
       <directionalLight position={[3, 4, 2]} intensity={1.1} castShadow />
       <Suspense fallback={null}>
-        {usePlaceholder ? <PlaceholderShoeMesh /> : <GltfShoe modelUrl={modelUrl} />}
+        {usePlaceholder ? (
+          <PlaceholderShoeMesh />
+        ) : (
+          <AutoRotate>
+            <GltfShoe modelUrl={modelUrl} />
+          </AutoRotate>
+        )}
         <Environment preset="city" />
       </Suspense>
       <OrbitControls
@@ -73,3 +110,4 @@ export default function Scene3D({ modelUrl, usePlaceholder, active }: Scene3DPro
     </Canvas>
   );
 }
+
